@@ -47,6 +47,7 @@ from .const import (
     WARN_URL_CONTENT_SIZE_TOO_LARGE,
     WARN_URL_CONTENT_TYPE_UNPARSEABLE,
     WARN_URL_WHITESPACE,
+    WARN_URL_ABSOLUTE,
     URL_MAX_LENGTH,
     WARN_URL_TOO_LONG,
     ExcList,
@@ -447,10 +448,60 @@ class UrlBase:
         try:
             self.build_url()
             self.check_url_warnings()
+            self.check_absolute_links()
         except tuple(ExcSyntaxList) as msg:
             self.set_result(str(msg), valid=False)
         else:
             self.set_cache_url()
+
+    def get_base_url_host(self):
+        """Extract host if self.base_url is an absolute link, else None."""
+        if not self.base_url:
+            return None
+        url = self.base_url.strip()
+        if not url:
+            return None
+        if url.startswith("//"):
+            split = urllib.parse.urlsplit("http:" + url)
+            return split.hostname.lower() if split.hostname else None
+        elif urlutil.url_is_absolute(url):
+            split = urllib.parse.urlsplit(url)
+            return split.hostname.lower() if split.hostname else None
+        lower_url = url.lower()
+        for prefix in (
+            "www.andrews.edu",
+            "cmspreview.andrews.edu",
+        ):
+            if (
+                lower_url == prefix
+                or lower_url.startswith(prefix + "/")
+                or lower_url.startswith(prefix + ":")
+                or lower_url.startswith(prefix + "?")
+            ):
+                split = urllib.parse.urlsplit("http://" + url)
+                return split.hostname.lower() if split.hostname else None
+        return None
+
+    def check_absolute_links(self):
+        """Check if URL on a page is an absolute link to specific domains.
+        Warns for www.andrews.edu/ links and errors for cmspreview.andrews.edu/ links.
+        """
+        if not self.parent_url or self.recursion_level == 0:
+            return
+        host = self.get_base_url_host()
+        if not host:
+            return
+        if host in ("cmspreview.andrews.edu", "cmspreview.anderws.edu"):
+            self.set_result(
+                _("Absolute link to %(host)s is not allowed.") % {"host": host},
+                valid=False,
+            )
+        elif host in ("www.andrews.edu", "www.anderws.edu"):
+            self.add_warning(
+                _("Absolute link to `%(url)s' should be relative.")
+                % {"url": self.base_url},
+                tag=WARN_URL_ABSOLUTE,
+            )
 
     def check_url_warnings(self):
         """Check URL name and length."""

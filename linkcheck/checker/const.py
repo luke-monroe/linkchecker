@@ -83,6 +83,7 @@ WARN_URL_CONTENT_TYPE_UNPARSEABLE = "url-content-type-unparseable"
 WARN_URL_OBFUSCATED_IP = "url-obfuscated-ip"
 WARN_URL_TOO_LONG = "url-too-long"
 WARN_URL_WHITESPACE = "url-whitespace"
+WARN_URL_ABSOLUTE = "url-absolute"
 WARN_FILE_MISSING_SLASH = "file-missing-slash"
 WARN_FILE_SYSTEM_PATH = "file-system-path"
 WARN_FILE_ANCHORCHECK_DIRECTORY = "file-anchorcheck-directory"
@@ -103,6 +104,7 @@ Warnings = {
     WARN_URL_CONTENT_TYPE_UNPARSEABLE: _("The URL content type is not parseable."),
     WARN_URL_TOO_LONG: _("The URL is longer than the recommended size."),
     WARN_URL_WHITESPACE: _("The URL contains leading or trailing whitespace."),
+    WARN_URL_ABSOLUTE: _("The URL is an absolute link where a relative link is expected."),
     WARN_FILE_MISSING_SLASH: _("The file: URL is missing a trailing slash."),
     WARN_FILE_SYSTEM_PATH: _(
         "The file: path is not the same as the system specific path."

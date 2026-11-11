@@ -6,6 +6,12 @@ When running locally, I use this command:
 
 python3 -c "from linkcheck.command.linkchecker import linkchecker; linkchecker()" https://www.andrews.edu --config=./lukes-configs/au-non-verbose.txt
 
+Changes to the original LinkChecker:
+- Added searching for absolute links like cmspreview.andrews.edu/ and www.andrews.edu/ 
+
+TODO
+- Add searching for outdated templates
+- Search for bootstrap and jquery?
 
 LinkChecker
 ============
