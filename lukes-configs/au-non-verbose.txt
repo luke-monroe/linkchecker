@@ -7,6 +7,7 @@ nofollow=
   andrews\.edu/~
 ignore=
   player\.vimeo\.com/
+  SEND/
 
 [output]
 verbose=0
