@@ -17,6 +17,7 @@
 Check page content with regular expression.
 """
 import re
+from threading import Lock
 from . import _ContentPlugin
 from .. import log, LOG_PLUGIN
 
@@ -36,6 +37,8 @@ class RegexCheck(_ContentPlugin):
     def __init__(self, config):
         """Set warning regex from config."""
         super().__init__(config)
+        self.reportfile = config.get("reportfile")
+        self.report_lock = Lock()
         self.warningregex = None
         pattern = config["warningregex"]
         if pattern:
@@ -43,6 +46,9 @@ class RegexCheck(_ContentPlugin):
                 self.warningregex = re.compile(pattern)
             except re.error as msg:
                 log.warn(LOG_PLUGIN, _("Invalid regex pattern %r: %s"), pattern, msg)
+        if self.warningregex and self.reportfile:
+            with open(self.reportfile, "w", encoding="utf-8"):
+                pass
 
     def applies_to(self, url_data):
         """Check for warningregex, extern flag and parseability."""
@@ -55,6 +61,11 @@ class RegexCheck(_ContentPlugin):
         # add warnings for found matches, up to the maximum allowed number
         match = self.warningregex.search(content)
         if match:
+            if self.reportfile:
+                matched_text = match.groupdict().get("report") or match.group()
+                with self.report_lock, open(self.reportfile, "a", encoding="utf-8") as report:
+                    report.write(f"{url_data.url}\t{matched_text!r}\n")
+                return
             # calculate line number for match
             line = content.count('\n', 0, match.start())
             # add a warning message
@@ -72,4 +83,5 @@ class RegexCheck(_ContentPlugin):
         else:
             value = None
         config[option] = value
+        config["reportfile"] = configparser.get(section, "reportfile", fallback=None)
         return config

@@ -524,6 +524,11 @@ get their content.
     Note that multiple values can be combined in the regular expression,
     for example "(This page has moved\|Oracle Application error)".
 
+**reportfile=**\ *PATH*
+    Write matched URLs and text to this file instead of emitting warnings.
+    The file is overwritten at the start of each run. Use a named group
+    ``report`` to record only that part of the match.
+
 SslCertificateCheck
 ^^^^^^^^^^^^^^^^^^^
 

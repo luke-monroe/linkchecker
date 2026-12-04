@@ -14,5 +14,15 @@ verbose=0
 fileoutput=text
 warnings=0
 
+[RegexCheck]
+reportfile=./output/outdated-templates.txt
+# Check the first HTML comment, allowing whitespace and a BOM before it.
+# Start each additional filename with | and escape literal dots.
+warningregex=(?x)\A\ufeff?\s*<!--(?:(?!-->)[\s\S])*?
+  (?<![\w.-])(?P<report>
+    depthomepage\.dt
+    | depthomepagealt\.dt
+  )(?![\w.-])(?=(?:(?!-->)[\s\S])*-->)
+
 [text]
 filename=./output/run-nonv-001.txt
