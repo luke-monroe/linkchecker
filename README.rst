@@ -14,19 +14,20 @@ Outdated templates
 
 The command above uses the ``[RegexCheck]`` section of
 ``lukes-configs/au-non-verbose.txt`` to look for outdated template filenames
-in the opening HTML comment. The comment must come before any HTML markup.
-Leading whitespace and a byte-order mark are allowed.
+on a ``callers:`` line inside an HTML comment. The comment can appear after
+the page's opening markup, such as inside ``<head>``.
 
 Edit the alternatives in the ``(?P<report>...)`` group to update the list.
 Keep the lines indented, start each additional filename with ``|``, and
 escape literal dots with ``\.``. The current list looks like this::
 
-      depthomepage\.dt
-      | depthomepagealt\.dt
+      main2\.wrap
+      | find\.wrap
 
 With ``warnings=0``, template matches are written to the file set by
-``reportfile``. The current path is ``output/outdated-templates.txt``,
- The regular link report goes to
+``reportfile``. Each row in ``output/outdated-templates.txt`` contains the
+page URL and the first outdated filename matched on a ``callers:`` line,
+separated by a tab. The regular link report goes to
 ``output/run-nonv-001.txt``.
 
 TODO
