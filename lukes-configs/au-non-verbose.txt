@@ -18,62 +18,66 @@ warnings=0
 reportfile=./output/outdated-templates.txt
 # Find the CMS metadata comment, which can appear after markup in the head.
 # The callers line can be indented with literal or entity-encoded tabs.
-# Start each additional filename with | and escape literal dots.
+# Flag chains missing both approved wrappers or containing a blacklisted caller.
+# Put site-root filenames in the blacklist group.
 warningregex=(?mx)<!--(?:(?!-->)[\s\S])*?
-  ^(?:[ \t]|&\#(?:0*9|[xX]0*9);)*callers:(?:(?!-->)[^\r\n])*?
-  (?<![\w.-])(?P<report>
-      main2\.wrap
-    | find\.wrap
-    | main\.wrap
-    | main3\.wrap
-    | common\.wrap
-    | global\.wrap
-    | global2\.wrap
-    | global3\.wrap
-    | services\.wrap
-    | academics\.wrap
-    | find_advanced\.wrap
-    | header_footer\.wrap
-    | header_footer2\.wrap
-    | header_footer3\.wrap
-    | find_header_footer\.wrap
-    | maingenericcontent\.wrap
-    | header_footer2-new-student-menu\.wrap
-    | blog\.dt
-    | custom\.dt
-    | bioitem\.dt
-    | gallery\.dt
-    | homepage\.dt
-    | importitem\.dt
-    | blog-blocks\.dt
-    | floating-cta\.dt
-    | imagegallery\.dt
-    | event-timeline\.dt
-    | generic_subpage\.dt
-    | blog-blocks-rule\.dt
-    | story-template-2\.dt
-    | maingeneric2column\.dt
-    | maingenericcontent\.dt
-    | deptcontact-l\.dt
-    | deptcontact\.dt
-    | deptcontent-blocks-alt-accordion\.dt
-    | deptcontent-blocks-alt\.dt
-    | deptcontent-blocks\.dt
-    | deptcontent-lib\.dt
-    | deptcontent-no-sidebar\.dt
-    | deptcontent-slide\.dt
-    | deptcontent\.dt
-    | deptcontentnsb\.dt
-    | depthomepage\.dt
-    | depthomepagealt\.dt
-    | deptrecruiteitem\.dt
-    | deptstaffindex\.dt
-    | deptstaffindex2\.dt
-    | deptstaffindex_old\.dt
-    | deptstaffitem\.dt
-    | deptstaffitem_old\.dt
-    | deptstaffitemtest\.dt
-  )(?![\w.-])
+  ^(?:[ \t]|&\#(?:0*9|[xX]0*9);)*
+  (?P<report>callers:
+    (?:
+      (?!
+        (?:(?:(?!-->)[^\r\n])*?(?:[ \t]|->))?
+        code/2027/templates/(?:interior|au_main)\.wrap
+        (?=[ \t\r\n]|-->|->|$)
+      )
+      |
+      (?=
+        (?:(?:(?!-->)[^\r\n])*?(?:[ \t]|->))?
+        /?
+        (?P<blacklist>
+           header_footer\.wrap
+          | header_footer2\.wrap
+          | header_footer3\.wrap
+          | find_header_footer\.wrap
+          | maingenericcontent\.wrap
+          | header_footer2-new-student-menu\.wrap
+          | blog\.dt
+          | bioitem\.dt
+          | gallery\.dt
+          | homepage\.dt
+          | blog-blocks\.dt
+          | floating-cta\.dt
+          | imagegallery\.dt
+          | event-timeline\.dt
+          | generic_subpage\.dt
+          | blog-blocks-rule\.dt
+          | story-template-2\.dt
+          | maingeneric2column\.dt
+          | maingenericcontent\.dt
+          | deptcontact-l\.dt
+          | deptcontact\.dt
+          | deptcontent-blocks-alt-accordion\.dt
+          | deptcontent-blocks-alt\.dt
+          | deptcontent-blocks\.dt
+          | deptcontent-lib\.dt
+          | deptcontent-no-sidebar\.dt
+          | deptcontent-slide\.dt
+          | deptcontent\.dt
+          | deptcontentnsb\.dt
+          | depthomepage\.dt
+          | depthomepagealt\.dt
+          | deptrecruiteitem\.dt
+          | deptstaffindex\.dt
+          | deptstaffindex2\.dt
+          | deptstaffindex_old\.dt
+          | deptstaffitem\.dt
+          | deptstaffitem_old\.dt
+          | deptstaffitemtest\.dt
+        )
+        (?=[ \t\r\n]|-->|->|$)
+      )
+    )
+    (?:(?!-->)[^\r\n])*
+  )
 
 [text]
 filename=./output/run-nonv-999.txt

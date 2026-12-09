@@ -13,22 +13,17 @@ Outdated templates
 ------------------
 
 The command above uses the ``[RegexCheck]`` section of
-``lukes-configs/au-non-verbose.txt`` to look for outdated template filenames
-on a ``callers:`` line inside an HTML comment. The comment can appear after
-the page's opening markup, such as inside ``<head>``.
+``lukes-configs/au-non-verbose.txt`` to check ``callers:`` lines inside HTML
+comments. A caller chain needs either
+``code/2027/templates/interior.wrap`` or ``code/2027/templates/au_main.wrap``
+as a complete entry. A site-root caller whose filename matches the
+``(?P<blacklist>...)`` group flags the chain even if an approved wrapper is
+present. The blacklist accepts a bare filename or one with a leading ``/``.
+Edit the alternatives in that group to update the blacklist.
 
-Edit the alternatives in the ``(?P<report>...)`` group to update the list.
-Keep the lines indented, start each additional filename with ``|``, and
-escape literal dots with ``\.``. The current list looks like this::
-
-      main2\.wrap
-      | find\.wrap
-
-With ``warnings=0``, template matches are written to the file set by
-``reportfile``. Each row in ``output/outdated-templates.txt`` contains the
-page URL and the first outdated filename matched on a ``callers:`` line,
-separated by a tab. The regular link report goes to
-``output/run-nonv-001.txt``.
+Each row in ``output/outdated-templates.txt`` contains the page URL and the
+first flagged ``callers:`` line, separated by a tab.
+The ``reportfile`` setting enables this report even with ``warnings=0``.
 
 TODO
 
