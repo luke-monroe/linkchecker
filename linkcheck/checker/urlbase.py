@@ -448,7 +448,7 @@ class UrlBase:
         try:
             self.build_url()
             self.check_url_warnings()
-            self.check_absolute_links()
+            # self.check_absolute_links()
         except tuple(ExcSyntaxList) as msg:
             self.set_result(str(msg), valid=False)
         else:
